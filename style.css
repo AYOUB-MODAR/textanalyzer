@@ -11,7 +11,6 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Header Styles */
 header {
   display: flex;
   justify-content: space-between;
@@ -21,19 +20,19 @@ header {
   z-index: 1;
 }
 
-#logo {
+#box1 {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-#carre {
+#box2 {
   width: 30px;
   height: 60px;
   background-color: rgb(210, 118, 249);
 }
 
-#cer {
+#box3 {
   height: 35px;
   width: 17px;
   background-color: white;
@@ -43,7 +42,7 @@ header {
   right: 30px;
 }
 
-#cer2 {
+#box4 {
   height: 35px;
   width: 17px;
   background-color: rgb(210, 118, 249);
@@ -53,12 +52,12 @@ header {
   right: 37px;
 }
 
-#hlogo {
+#title1 {
   position: static; /* Remove absolute positioning */
   font-size: 1.5rem;
 }
 
-#dark {
+#btn1 {
   position: relative;
   display: flex;
   align-items: center;
@@ -72,21 +71,21 @@ header {
   box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
 }
 
-#dark img {
+#btn1 img {
   width: 28px;
   height: 28px;
   border-radius: 50%;
   transition: transform 0.3s ease;
 }
 
-#night {
+#img1 {
   position: absolute;
   left: 3px;
   top: 50%;
   transform: translateY(-50%);
 }
 
-#weather {
+#img2 {
   position: absolute;
   right: 3px;
   top: 50%;
@@ -94,20 +93,20 @@ header {
   display: none;
 }
 
-.dark #dark {
+.dark #btn1 {
   background-color: #2a2d37;
 }
 
-.dark #night {
+.dark #img1 {
   transform: translateX(35px) translateY(-50%);
 }
 
-.dark #weather {
+.dark #img2 {
   display: block;
 }
 
 /* Article 1 Styles */
-#article1 {
+#section1 {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -116,13 +115,13 @@ header {
   z-index: 1;
 }
 
-#titreana {
+#title2 {
   font-size: 3rem;
   text-align: center;
   margin-bottom: 1.5rem;
 }
 
-#textarea {
+#input1 {
   width: 100%;
   max-width: 850px;
   height: 150px;
@@ -138,7 +137,7 @@ header {
   overflow-y: auto;
 }
 
-#textarea:focus {
+#input1:focus {
   border-color: #d276f9;
 }
 
@@ -148,7 +147,7 @@ header {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-#form {
+#form1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -162,22 +161,22 @@ header {
   backdrop-filter: blur(10px);
 }
 
-.dark #form {
+.dark #form1 {
   background-color: rgba(0, 0, 0, 0.2);
 }
 
-#span1 {
+#div1 {
   display: flex;
   gap: 1rem;
   align-items: center;
 }
 
-#form h5 {
+#form1 h5 {
   margin: 0;
 }
 
 /* Custom Checkbox Styles */
-#form input[type="checkbox"] {
+#form1 input[type="checkbox"] {
   appearance: none;
   -webkit-appearance: none;
   width: 18px;
@@ -192,13 +191,13 @@ header {
   flex-shrink: 0;
 }
 
-#form input[type="checkbox"]:checked {
+#form1 input[type="checkbox"]:checked {
   background: linear-gradient(135deg, #d276f9 0%, #b968f7 100%);
   border-color: #d276f9;
   box-shadow: 0 2px 8px rgba(210, 118, 249, 0.3);
 }
 
-#form input[type="checkbox"]:checked::after {
+#form1 input[type="checkbox"]:checked::after {
   content: "✓";
   position: absolute;
   color: white;
@@ -209,12 +208,12 @@ header {
   transform: translate(-50%, -50%);
 }
 
-#form input[type="checkbox"]:hover {
+#form1 input[type="checkbox"]:hover {
   border-color: #d276f9;
   transform: scale(1.05);
 }
 
-#form label {
+#form1 label {
   cursor: pointer;
   font-weight: 500;
   transition: color 0.3s ease;
@@ -223,27 +222,27 @@ header {
   user-select: none;
 }
 
-#form label:hover {
+#form1 label:hover {
   color: #d276f9;
 }
 
 /* Dark mode checkbox */
-.dark #form input[type="checkbox"] {
+.dark #form1 input[type="checkbox"] {
   background-color: rgb(59, 63, 77);
   border-color: #555;
 }
 
-.dark #form input[type="checkbox"]:checked {
+.dark #form1 input[type="checkbox"]:checked {
   background: linear-gradient(135deg, #b968f7 0%, #993cf2 100%);
   border-color: #b968f7;
 }
 
-.dark #form label {
+.dark #form1 label {
   color: white;
 }
 
-/* Article 2 Styles */
-#article2 {
+
+#section2 {
   display: flex;
   flex-wrap: wrap;
   gap: 2rem;
@@ -253,7 +252,7 @@ header {
   z-index: 1;
 }
 
-#article2 div {
+#section2 div {
   width: 250px;
   border-radius: 15px;
   height: 100px;
@@ -264,28 +263,28 @@ header {
   text-align: center;
 }
 
-#total {
+#box5 {
   background-color: rgb(185, 104, 247);
 }
 
-#word {
+#box6 {
   background-color: orange;
 }
 
-#sentence {
+#box7 {
   background-color: rgb(255, 95, 63);
 }
 
-#article2 h1 {
+#section2 h1 {
   font-size: 2rem;
   font-weight: bold;
 }
 
-#article2 h4 {
+#section2 h4 {
   margin-top: 0.5rem;
 }
 
-/* Last Article Styles */
+
 .last-art {
   display: flex;
   flex-direction: column;
@@ -324,7 +323,7 @@ header {
   font-size: 1.2rem;
 }
 
-.last-art > div .bar-fill {
+.last-art > div .bar {
   height: 25px;
   background: orange;
   border-radius: 4px;
@@ -333,24 +332,24 @@ header {
   position: relative;
 }
 
-.last-art > div .bar-percentage {
+.last-art > div .s2 {
   margin-left: auto;
   font-weight: 600;
   color: #2c2c2c;
   white-space: nowrap;
 }
 
-/* Dark mode for frequency bars */
+
 .dark .last-art > div {
   background-color: rgba(50, 50, 50, 0.8);
   color: white;
 }
 
-.dark .last-art > div .bar-percentage {
+.dark .last-art > div .s2 {
   color: #e0e0e0;
 }
 
-/* Dark Mode */
+
 .dark {
   background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 50%, #1a1a2e 100%);
   color: white;
@@ -371,33 +370,33 @@ header {
   pointer-events: none;
 }
 
-/* Add transitions to other elements */
-#article2 div {
+
+#section2 div {
   transition: opacity 0.3s ease;
 }
 
 /* Media Queries */
 @media (max-width: 900px) {
-  #titreana {
+  #title2 {
     font-size: 2.5rem;
   }
 
-  #textarea {
+  #input1 {
     max-width: 600px;
   }
 
-  #form {
+  #form1 {
     max-width: 600px;
     flex-direction: column;
     align-items: flex-start;
   }
 
-  #article2 {
+  #section2 {
     flex-direction: column;
     align-items: center;
   }
 
-  #article2 div {
+  #section2 div {
     width: 100%;
     max-width: 300px;
   }
@@ -413,40 +412,37 @@ header {
     gap: 1rem;
   }
 
-  /* #logo {
-    flex-direction: column;
-    text-align: center;
-  } */
+  
 
-  #hlogo {
+  #title1 {
     font-size: 1.2rem;
   }
 
-  #titreana {
+  #title2 {
     font-size: 1.8rem;
   }
 
-  #textarea {
+  #input1 {
     max-width: 100%;
     margin-left: 0;
   }
 
-  #form {
+  #form1 {
     flex-direction: column;
     align-items: center;
     text-align: center;
   }
 
-  #span1 {
+  #div1 {
     flex-direction: column;
     gap: 0.5rem;
   }
 
-  #article2 {
+  #section2 {
     padding: 1rem;
   }
 
-  #article2 div {
+  #section2 div {
     width: 100%;
     max-width: 250px;
   }

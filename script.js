@@ -1,105 +1,153 @@
-let dark = document.querySelector("#dark");
-let night = document.querySelector("#night");
-let weather = document.querySelector("#weather");
-let textarea = document.querySelector("#textarea");
-let total = document.querySelector("#total h1");
-let word = document.querySelector("#word h1");
-let sentence = document.querySelector("#sentence h1");
-let cer = document.querySelector("#cer");
-let exclude_space = document.querySelector("#exclude-space");
+let dark = document.querySelector("#btn1");
+let textarea = document.querySelector("#input1");
+let total = document.querySelector("#box5 h1");
+let word = document.querySelector("#box6 h1");
+let sentence = document.querySelector("#box7 h1");
+let cer = document.querySelector("#box3");
+let exclude = document.querySelector("#check1");
 
-// Add transition to logo element
-cer.style.transition = "background-color 0.3s ease";
+let darkMode = false;
 
-// Dark / Light Mode Toggle
-let isDarkMode = false;
-
-dark.addEventListener("click", () => {
-  isDarkMode = !isDarkMode;
-  
-  // Add smooth transition class for better animation
-  document.body.style.transition = "all 0.3s ease";
-  
-  if (isDarkMode) {
+dark.onclick = function() {
+  if (darkMode == false) {
+    darkMode = true;
     document.body.classList.add("dark");
     textarea.classList.add("classtext");
     cer.style.backgroundColor = "black";
   } else {
+    darkMode = false;
     document.body.classList.remove("dark");
     textarea.classList.remove("classtext");
     cer.style.backgroundColor = "white";
   }
-});
+};
 
-// Function to count characters
-function nmbreChar(textarea, excludeSpace = false) {
-  let value = textarea.value;
-  return excludeSpace ? value.replace(/\s/g, "") : value;
-}
-
-// Main input listener - update on text changes
-textarea.addEventListener("input", updateStats);
-exclude_space.addEventListener("change", updateStats);
-
-// Add visual feedback on arrow key navigation
-textarea.addEventListener("keydown", (e) => {
-  // Add visual effect when using arrow keys
-  if (e.key === "ArrowUp" || e.key === "ArrowDown") {
-    textarea.style.transition = "border-color 0.2s ease";
-    textarea.style.borderColor = "#d276f9";
-    setTimeout(() => {
-      textarea.style.borderColor = "";
-    }, 200);
-  }
-});
+textarea.oninput = updateStats;
+exclude.onchange = updateStats;
 
 function updateStats() {
-  // Total Characters
-  let totalChars = nmbreChar(textarea, exclude_space.checked).length;
-  total.textContent = totalChars.toString().padStart(2, "0");
-
-  // Word count
-  let arrword = textarea.value.trim().split(/\s+/);
-  word.textContent = arrword.filter(el => el.length > 0).length.toString().padStart(2, "0");
-
-  // Sentence count
-  let countSentence = (textarea.value.match(/[.!?]/g) || []).length;
-  sentence.textContent = countSentence.toString().padStart(2, "0");
-
-  // Character frequency
-  let inp = textarea.value;
-  let charObj = {};
-
-  for (let char of inp) {
-    if (/^[a-zA-Z0-9]$/.test(char)) {
-      charObj[char] = (charObj[char] || 0) + 1;
+  let text = textarea.value;
+  
+  if (exclude.checked == true) {
+    let newText = "";
+    for (let i = 0; i < text.length; i++) {
+      if (text[i] != " ") {
+        newText = newText + text[i];
+      }
+    }
+    let totalChars = newText.length;
+    
+    if (totalChars < 10) {
+      total.innerHTML = "0" + totalChars;
+    } else {
+      total.innerHTML = totalChars;
+    }
+  } else {
+    let totalChars = text.length;
+    
+    if (totalChars < 10) {
+      total.innerHTML = "0" + totalChars;
+    } else {
+      total.innerHTML = totalChars;
     }
   }
 
-  let lastArt = document.querySelector(".last-art");
-  lastArt.innerHTML = "";
-  let sorted = Object.entries(charObj).sort((a, b) => b[1] - a[1]);
-  let totalFreq = Object.values(charObj).reduce((a, b) => a + b, 0);
+  let words = text.split(" ");
+  let count = 0;
+  for (let i = 0; i < words.length; i++) {
+    if (words[i] != "") {
+      count = count + 1;
+    }
+  }
+  
+  if (count < 10) {
+    word.innerHTML = "0" + count;
+  } else {
+    word.innerHTML = count;
+  }
 
-  sorted.forEach(([letter, count]) => {
-    let percentage = ((count / totalFreq) * 100).toFixed(2);
+  let sCount = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] == "." || text[i] == "!" || text[i] == "?") {
+      sCount = sCount + 1;
+    }
+  }
+  
+  if (sCount < 10) {
+    sentence.innerHTML = "0" + sCount;
+  } else {
+    sentence.innerHTML = sCount;
+  }
 
+  let letters = {};
+  
+  for (let i = 0; i < text.length; i++) {
+    let ch = text[i];
+    let isLetter = false;
+    
+    if (ch >= "a" && ch <= "z") {
+      isLetter = true;
+    }
+    if (ch >= "A" && ch <= "Z") {
+      isLetter = true;
+    }
+    if (ch >= "0" && ch <= "9") {
+      isLetter = true;
+    }
+    
+    if (isLetter == true) {
+      if (letters[ch] == undefined) {
+        letters[ch] = 1;
+      } else {
+        letters[ch] = letters[ch] + 1;
+      }
+    }
+  }
+  
+  let container = document.querySelector(".last-art");
+  container.innerHTML = "";
+  
+  let pairs = [];
+  for (let letter in letters) {
+    pairs.push([letter, letters[letter]]);
+  }
+  
+  for (let i = 0; i < pairs.length; i++) {
+    for (let j = 0; j < pairs.length - 1; j++) {
+      if (pairs[j][1] < pairs[j + 1][1]) {
+        let t = pairs[j];
+        pairs[j] = pairs[j + 1];
+        pairs[j + 1] = t;
+      }
+    }
+  }
+  
+  let totalLetters = 0;
+  for (let i = 0; i < pairs.length; i++) {
+    totalLetters = totalLetters + pairs[i][1];
+  }
+  
+  for (let i = 0; i < pairs.length; i++) {
+    let letter = pairs[i][0];
+    let num = pairs[i][1];
+    let p = (num / totalLetters) * 100;
+    let pStr = p.toFixed(2);
+    
     let div = document.createElement("div");
-
-    let span_letter = document.createElement("span");
-    span_letter.textContent = letter;
-
-    let pourcentage_ligne = document.createElement("div");
-    pourcentage_ligne.className = "bar-fill";
-    pourcentage_ligne.style.width = percentage + "%";
-
-    let pourcentage_span = document.createElement("span");
-    pourcentage_span.className = "bar-percentage";
-    pourcentage_span.textContent = percentage + "%";
-
-    div.appendChild(span_letter);
-    div.appendChild(pourcentage_ligne);
-    div.appendChild(pourcentage_span);
-    lastArt.appendChild(div);
-  });
+    let s1 = document.createElement("span");
+    s1.innerHTML = letter;
+    
+    let bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.width = pStr + "%";
+    
+    let s2 = document.createElement("span");
+    s2.className = "s2";
+    s2.innerHTML = pStr + "%";
+    
+    div.appendChild(s1);
+    div.appendChild(bar);
+    div.appendChild(s2);
+    container.appendChild(div);
+  }
 }
